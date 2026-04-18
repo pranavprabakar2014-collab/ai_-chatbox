@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pranav Prabakar AI Chatbox</title>
+    <style>
+        body {
+            background-color: red;
+            text-align: center;
+            font-family: Arial;
+        }
+
+        #chat {
+            height: 400px;
+            overflow-y: auto;
+            margin: 20px;
+            padding: 10px;
+        }
+
+        input {
+            width: 70%;
+            padding: 10px;
+            background: black;
+            color: white;
+        }
+
+        button {
+            padding: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Pranav Prabakar AI Chatbox</h1>
+
+<div id="chat"></div>
+
+<input id="msg" placeholder="Type message...">
+<button onclick="send()">Send</button>
+
+<script>
+function send() {
+    let msg = document.getElementById("msg").value;
+
+    fetch("/chat", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({message: msg})
+    })
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById("chat").innerHTML +=
+            "<p><b>You:</b> " + msg + "</p>" +
+            "<p><b>AI:</b> " + data.reply + "</p>";
+    });
+}
+</script>
+
+</body>
+</html>
